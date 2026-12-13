@@ -27,6 +27,7 @@ A simple layered architecture keeps the API, domain models, persistence, and doc
 - `app/routes/`: REST and streaming endpoints
 - `app/utils/pdf.py`: PDF extraction logic
 - `alembic/`: real database migration setup
+- `frontend/`: Vue 3 + Vite single-page app for uploading a PDF and chatting with it
 
 ## Domain Model
 
@@ -110,6 +111,18 @@ uvicorn app.main:app --reload
 
 If you want to work with the database locally, make sure your `.env` file contains the expected values from `.env.example`.
 
+### Frontend (Vue 3 + Vite)
+
+The web UI lives in `frontend/src` (`DocumentUpload.vue` for PDF upload and `ChatPanel.vue` for streaming chat). Run the API first, then:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The app is served at `http://localhost:5173` and proxies `/api` requests to the API on `http://127.0.0.1:8000` (see `frontend/vite.config.js`). Build artifacts (`frontend/dist/`) are generated with `npm run build` and are intentionally not committed.
+
 ### Running tests
 
 ```bash
@@ -118,7 +131,9 @@ python -m pytest
 
 ## Future Improvements
 
-- Build the Vue 3 frontend experience for upload and chat
+- Serve the built frontend from the API Docker image
+- Add frontend tests (component and end-to-end)
+- Add authentication and per-user document ownership
 
 ## About
 
